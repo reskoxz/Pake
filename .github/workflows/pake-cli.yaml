@@ -13,10 +13,10 @@ on:
         default: "macos-latest"
         type: choice
         options:
-- "windows-latest"
-- "windows-11-arm"
-- "macos-latest"
-- "ubuntu-24.04"
+         - "windows-latest"
+         - "windows-11-arm"
+         - "macos-latest"
+         - "ubuntu-24.04"
       url:
         description: "Website URL"
         required: true
