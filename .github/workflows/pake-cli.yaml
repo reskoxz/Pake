@@ -13,10 +13,10 @@ on:
         default: "macos-latest"
         type: choice
         options:
-          - "windows-latest"
-          - "windows-11-arm"
-          - "macos-latest"
-          - "ubuntu-24.04"
+- "windows-latest"
+- "windows-11-arm"
+- "macos-latest"
+- "ubuntu-24.04"
       url:
         description: "Website URL"
         required: true
@@ -81,24 +81,24 @@ jobs:
       fail-fast: false
 
     steps:
-      - name: Checkout repository
+- name: Checkout repository
         uses: actions/checkout@v6
         with:
           persist-credentials: false
 
-      - name: Setup Node.js Environment
+- name: Setup Node.js Environment
         uses: ./.github/actions/setup-env
         with:
           mode: build
 
-      - name: Build CLI
+- name: Build CLI
         run: pnpm run cli:build
 
-      - name: Setup mold linker
+- name: Setup mold linker
         if: runner.os == 'Linux'
         uses: rui314/setup-mold@339e96b4ff1f3bd865856ba4cbbe8818a7acb038 # v1
 
-      - name: Build App (Linux/macOS)
+- name: Build App (Linux/macOS)
         if: runner.os != 'Windows'
         timeout-minutes: 25
         shell: bash
@@ -168,7 +168,7 @@ jobs:
           printf '\n'
           node dist/cli.js "${ARGS[@]}"
 
-      - name: Build App (Windows)
+- name: Build App (Windows)
         if: runner.os == 'Windows'
         timeout-minutes: 25
         shell: pwsh
@@ -233,6 +233,10 @@ jobs:
             $args += "--targets", "arm64"
           }
 
+          if (Test-Path "chatwork.css") {
+            $args += "--inject", "chatwork.css"
+          }
+
           Write-Host "Running: node dist/cli.js $($args -join ' ')"
           node dist/cli.js $args
 
@@ -244,7 +248,7 @@ jobs:
 
           git checkout -- src-tauri/Cargo.lock
 
-      - name: Upload DMG (macOS)
+- name: Upload DMG (macOS)
         if: runner.os == 'macOS'
         uses: actions/upload-artifact@v6
         with:
@@ -253,7 +257,7 @@ jobs:
           retention-days: 3
 
       # The CLI lowercases and hyphenates Linux names, so match packages by extension.
-      - name: Upload DEB (Linux)
+- name: Upload DEB (Linux)
         if: runner.os == 'Linux'
         uses: actions/upload-artifact@v6
         with:
@@ -262,7 +266,7 @@ jobs:
           retention-days: 3
           if-no-files-found: ignore
 
-      - name: Upload AppImage (Linux)
+- name: Upload AppImage (Linux)
         if: runner.os == 'Linux'
         uses: actions/upload-artifact@v6
         with:
@@ -271,7 +275,7 @@ jobs:
           retention-days: 3
           if-no-files-found: ignore
 
-      - name: Upload RPM (Linux)
+- name: Upload RPM (Linux)
         if: runner.os == 'Linux'
         uses: actions/upload-artifact@v6
         with:
@@ -280,7 +284,7 @@ jobs:
           retention-days: 3
           if-no-files-found: ignore
 
-      - name: Upload ZST (Linux)
+- name: Upload ZST (Linux)
         if: runner.os == 'Linux'
         uses: actions/upload-artifact@v6
         with:
@@ -289,7 +293,7 @@ jobs:
           retention-days: 3
           if-no-files-found: ignore
 
-      - name: Upload MSI (Windows)
+- name: Upload MSI (Windows)
         if: runner.os == 'Windows'
         uses: actions/upload-artifact@v6
         with:
