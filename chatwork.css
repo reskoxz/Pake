@@ -1,0 +1,5 @@
+[class*="adBanner"],
+[class*="promotion"],
+#js-ad-area {
+  display: none !important;
+}
